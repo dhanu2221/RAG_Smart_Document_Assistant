@@ -1,6 +1,6 @@
-# 🤖AI-Powered Document Q&A System
+# 🤖 Smart Document Assistant — AI-Powered Document Q&A System
 
-**Production-ready Retrieval-Augmented Generation (RAG) system with Streamlit UI**
+**Intelligent document Q&A built with Retrieval-Augmented Generation and Google Gemini (Streamlit UI)**
 
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
 [![Streamlit](https://img.shields.io/badge/built%20with-Streamlit-FF4B4B.svg)](https://streamlit.io)
@@ -8,18 +8,18 @@
 
 ## 🎯 What It Does
 
-Upload documents → Process automatically → Ask questions → Get AI answers with sources
+Upload → Index → Ask → Get AI answers with sources
 
 **RAG** combines document intelligence with large language models to provide accurate, grounded answers backed by your documents.
 
 ### Key Features
 
-✅ **Hybrid Search** - 60% semantic (dense vectors) + 40% keyword (BM25) matching  
-✅ **Gemini Integration** - State-of-the-art embeddings and LLM generation  
-✅ **Grounded Responses** - All answers backed by source documents  
-✅ **Beautiful UI** - Streamlit web interface (no coding required)  
+✅ **Configurable Hybrid Search** - Default 60% semantic (dense vectors) + 40% keyword (BM25); adjustable in the app  
+✅ **Google Gemini Integration** - State-of-the-art embeddings and LLM generation  
+✅ **Grounded Responses** - Answers backed by source documents  
+✅ **User-friendly UI** - Streamlit web interface (no coding required)  
 ✅ **Production-Ready** - Error handling, logging, type safety, validation  
-✅ **Fully Tested** - 20+ unit tests with high coverage  
+✅ **Tested** - Unit tests with high coverage  
 
 ## 🚀 Quick Start
 
@@ -47,20 +47,25 @@ Visit `http://localhost:8501` in your browser!
 
 ## 📚 How to Use
 
-### Tab 1: Upload & Process
+### Tab 1: Upload & Index
 1. Upload TXT, MD, or JSON documents
-2. Click "Process Documents"
+2. Click "Index Documents"
 3. System chunks, embeds, and indexes them
 
-### Tab 2: Ask Questions
+### Tab 2: Ask the Docs
 1. Type your question
-2. Click "Search"
+2. Click "Search Documents"
 3. Get AI-generated answer with sources and confidence score
 
 ### Tab 3: View History
 1. See all previous queries
 2. Click to expand full Q&A
 3. Export history as text
+
+### Search Weights (Tuning)
+- The app provides a **Semantic (Dense) Weight** slider in the sidebar that controls how much the retriever favors semantic (embedding) similarity vs keyword matching. The default is 0.6 semantic / 0.4 keyword.
+- Set the slider **before indexing** to initialize the retriever with that weight, or adjust it **after indexing** to update the retriever live without re-indexing.
+- Tuning tip: try values between **0.3–0.7** and evaluate on your dev queries (Recall@k, MRR). Higher values favor paraphrase/semantic matches; lower values favor exact terms.
 
 ## 🏗️ Architecture
 

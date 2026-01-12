@@ -218,8 +218,8 @@ def process_uploaded_documents(uploaded_files):
 # ============================================================================
 
 # Header
-st.markdown("# 🤖 Smart Document Assistant")
-st.markdown("Upload documents and ask questions powered by RAG + Gemini AI")
+st.markdown("# 🤖 Smart Document Assistant — Ask your documents")
+st.markdown("Upload, index, and query your documents using RAG + Gemini ✨📚")
 
 # Sidebar Configuration
 with st.sidebar:
@@ -230,7 +230,7 @@ with st.sidebar:
         "Google API Key",
         type="password",
         value=os.getenv("GOOGLE_API_KEY", ""),
-        help="Your Google Gemini API key"
+        help="Gemini API key (used for embeddings & LLM)"
     )
     
     if api_key:
@@ -243,7 +243,7 @@ with st.sidebar:
     st.markdown("---")
     
     # Retrieval settings
-    st.markdown("### Retrieval Settings")
+    st.markdown("### Search Weights")
     dense_weight = st.slider(
         "Dense Search Weight",
         min_value=0.0,
@@ -275,16 +275,16 @@ if not api_key:
     st.warning("### 🔑 Please configure your Google API key in the sidebar to get started")
 else:
     # Create tabs
-    tab1, tab2, tab3 = st.tabs(["📤 Upload & Process", "❓ Ask Questions", "📝 History"])
+    tab1, tab2, tab3 = st.tabs(["📤 Upload & Index", "❓ Ask the Docs", "📝 Conversation History"])
     
     # ========================================================================
     # TAB 1: DOCUMENT UPLOAD & PROCESSING
     # ========================================================================
     
     with tab1:
-        st.header("Upload Documents")
+        st.header("Upload & Index Documents")
         st.markdown("""
-        Upload product manuals, FAQs, documentation, or any text files. 
+        Upload product manuals, FAQs, or other documents to index and query them.
         Supported formats: **TXT**, **MD**, **JSON**, **CSV**.
         """)
         
@@ -299,7 +299,7 @@ else:
             )
         
         with col2:
-            st.markdown("#### File Upload")
+            st.markdown("#### Upload Summary")
             if uploaded_files:
                 st.info(f"📁 {len(uploaded_files)} file(s) selected")
         
@@ -307,7 +307,7 @@ else:
         
         # Process button
         if uploaded_files:
-            if st.button("🔄 Process Documents", use_container_width=True):
+            if st.button("🔎 Index Documents", use_container_width=True):
                 with st.spinner("Processing... This may take a moment"):
                     success = process_uploaded_documents(uploaded_files)
                     if success:
@@ -318,7 +318,7 @@ else:
         # Display current state
         if st.session_state.processed:
             st.markdown("---")
-            st.markdown("## ✅ System Status: Ready")
+            st.markdown("## ✅ System Ready")
             
             col1, col2, col3 = st.columns(3)
             with col1:
@@ -340,26 +340,26 @@ else:
     # ========================================================================
     
     with tab2:
-        st.header("Ask Questions")
+        st.header("Ask the Docs")
         
         if not st.session_state.processed:
-            st.warning("### 📤 Please upload and process documents first")
+            st.warning("### 📤 Please upload and index documents first")
         else:
             st.markdown("Ask any question about your documents. The system will search for relevant context and provide grounded answers.")
             
             # Query input
             query = st.text_input(
                 "Your question:",
-                placeholder="e.g., How do I troubleshoot WiFi issues?",
+                placeholder="e.g., How do I troubleshoot WiFi issues on my device?",
                 help="Ask anything about your documents"
             )
             
             col1, col2, col3 = st.columns([2, 1, 1])
             
             with col1:
-                search_button = st.button("🔍 Search", use_container_width=True)
+                search_button = st.button("🔍 Search Documents", use_container_width=True)
             with col2:
-                top_k = st.number_input("Top Results", min_value=1, max_value=10, value=5)
+                top_k = st.number_input("Top Results (context chunks)", min_value=1, max_value=10, value=5)
             with col3:
                 st.write("")  # Spacing
             
@@ -422,10 +422,10 @@ else:
     # ========================================================================
     
     with tab3:
-        st.header("Query History")
+        st.header("Conversation History")
         
         if not st.session_state.query_history:
-            st.info("No queries yet. Ask a question in the 'Ask Questions' tab!")
+            st.info("No conversations yet. Ask a question in the 'Ask the Docs' tab!")
         else:
             st.markdown(f"**Total Queries: {len(st.session_state.query_history)}**")
             st.markdown("---")
@@ -446,7 +446,7 @@ else:
                         st.caption(f"Sources: {len(item['response']['sources'])}")
             
             # Export history
-            if st.button("📥 Export History as Text"):
+            if st.button("📥 Export Conversation as Text"):
                 history_text = ""
                 for i, item in enumerate(st.session_state.query_history, 1):
                     history_text += f"\n{'='*80}\n"
@@ -471,7 +471,7 @@ else:
 st.markdown("---")
 st.markdown("""
 <div style="text-align: center; color: #666; font-size: 0.9rem;">
-    <p>RAG v1.0 | Powered by Gemini AI + RAG | Built with Streamlit</p>
+    <p>RAG v1.0 | Powered by Google Gemini & RAG | Built with Streamlit</p>
     <p>🚀 <strong>Intelligent Document Q&A System</strong></p>
 </div>
 """, unsafe_allow_html=True)
